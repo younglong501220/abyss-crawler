@@ -40,6 +40,12 @@ export class GameEngine {
   private isPaused: boolean = false;
   /** 手機觸控模式：沒有滑鼠時，用移動方向與自動瞄準取代滑鼠 */
   public touchMode = false;
+  /** 場景左右邊界：角色（含衝刺）不能超出，避免掉出地圖 */
+  private worldMinX = 0;
+  private worldMaxX = 1400;
+  /** 最近一次站在地面的位置，萬一掉出地圖就送回這裡 */
+  private lastSafeX = 240;
+  private lastSafeY = 400;
   private isRunning: boolean = false;
   private animFrameId: number = 0;
 
@@ -333,6 +339,8 @@ export class GameEngine {
     this.runCoinsGained = 0;
     this.bossEntity = null;
 
+    this.worldMinX = 0;
+    this.worldMaxX = 1400;
     this.platforms = [
       // Ground
       { x: 0, y: 470, w: 1400, h: 100, type: 'ground' },
@@ -433,6 +441,8 @@ export class GameEngine {
 
     // Floor 1 or 2 Procedural-styled room
     const isFloor2 = floor === 2;
+    this.worldMinX = 24;
+    this.worldMaxX = 1780;
     this.platforms = [
       { x: 0, y: 490, w: 1800, h: 120, type: 'ground' },
       { x: 0, y: 0, w: 24, h: 600, type: 'wall' },
@@ -494,6 +504,8 @@ export class GameEngine {
   }
 
   private initBossFloor() {
+    this.worldMinX = 24;
+    this.worldMaxX = 1580;
     this.platforms = [
       { x: 0, y: 490, w: 1600, h: 120, type: 'ground' },
       { x: 0, y: 0, w: 24, h: 600, type: 'wall' },
@@ -914,6 +926,26 @@ export class GameEngine {
     this.player.y += this.player.vy;
     this.player.onGround = false;
     this.handleVerticalPlatformCollision();
+
+    // 場景左右邊界：走路或衝刺都不能超出地圖
+    if (this.player.x < this.worldMinX) {
+      this.player.x = this.worldMinX;
+      this.player.vx = 0;
+    } else if (this.player.x + this.player.w > this.worldMaxX) {
+      this.player.x = this.worldMaxX - this.player.w;
+      this.player.vx = 0;
+    }
+    if (this.player.onGround) {
+      this.lastSafeX = this.player.x;
+      this.lastSafeY = this.player.y;
+    } else if (this.player.y > 1000) {
+      // 保險：萬一還是掉出地圖，送回最後站過的地面
+      this.player.x = this.lastSafeX;
+      this.player.y = this.lastSafeY;
+      this.player.vx = 0;
+      this.player.vy = 0;
+      this.player.isDashing = false;
+    }
 
     // Weapon Aiming
     const playerCenterX = this.player.x + this.player.w / 2;
