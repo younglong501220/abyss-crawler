@@ -1,3 +1,4 @@
+import { isTouchDevice, mountVirtualPad } from './virtualPad';
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { GameEngine } from './game/engine';
 import { GameScene, Weapon, FoodItem } from './types/game';
@@ -82,9 +83,23 @@ export default function App() {
     });
 
     engineRef.current = engine;
+    engine.touchMode = isTouchDevice();
     engine.start();
 
+    // 手機虛擬搖桿：左邊移動（往上推＝跳），右邊攻擊（自動瞄準）、跳躍、衝刺、互動、換武器
+    const unmountPad = mountVirtualPad({
+      buttons: [
+        { label: '衝刺', key: 'TouchDash', code: 'TouchDash', color: 'rgba(13,148,136,.6)' },
+        { label: '跳躍', key: ' ', code: 'Space' },
+        { label: '攻擊', sub: '自動瞄準', key: 'TouchAttack', code: 'TouchAttack', primary: true, color: 'rgba(185,28,28,.65)' },
+        { label: '互動', key: 'e', code: 'KeyE', color: 'rgba(37,99,235,.6)' },
+        { label: '換武器', key: 'q', code: 'KeyQ' },
+      ],
+      visibleWhen: () => !engine.getPaused(),
+    });
+
     return () => {
+      unmountPad();
       engine.stop();
       sound.stopBgm();
     };
@@ -217,6 +232,7 @@ export default function App() {
       <main className="w-full flex-1 flex flex-col items-center justify-center p-2 sm:p-4">
         <div
           ref={containerRef}
+          data-lf="frame"
           className="relative w-full max-w-[1020px] aspect-[16/9] bg-stone-950 rounded-xl overflow-hidden border-4 border-stone-800 shadow-[0_0_50px_rgba(0,0,0,0.9)] flex items-center justify-center"
         >
           {/* Canvas for 2D Game Rendering */}

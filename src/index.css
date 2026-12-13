@@ -31,3 +31,12 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #a8a29e;
 }
+
+/* 手機（觸控裝置）：鍵盤說明列沒用處先隱藏；介面縮小，武器欄移到下方中間，讓出兩側給虛擬搖桿與按鈕 */
+@media (pointer: coarse) {
+  .ac-hint { display: none !important; }
+  .ac-bottom { justify-content: center; }
+}
+@media (pointer: coarse) and (max-height: 600px), (pointer: coarse) and (max-width: 700px) {
+  .ac-top, .ac-bottom { zoom: 0.68; }
+}

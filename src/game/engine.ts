@@ -38,6 +38,8 @@ export class GameEngine {
   public scene: GameScene = 'TOWN';
   public floor: number = 1;
   private isPaused: boolean = false;
+  /** 手機觸控模式：沒有滑鼠時，用移動方向與自動瞄準取代滑鼠 */
+  public touchMode = false;
   private isRunning: boolean = false;
   private animFrameId: number = 0;
 
@@ -265,6 +267,9 @@ export class GameEngine {
       if (e.key === '1') this.switchWeapon(0);
       if (e.key === '2') this.switchWeapon(1);
       if (key === 'q') this.switchWeapon();
+      // 手機攻擊鍵（按住連續攻擊）與衝刺鍵
+      if (key === 'touchattack') this.mouse.down = true;
+      if (key === 'touchdash') this.triggerDash();
 
       // Interact
       if (key === 'e') {
@@ -276,6 +281,7 @@ export class GameEngine {
       const key = e.key.toLowerCase();
       this.keys[key] = false;
       if (e.key === ' ' || e.key === 'Spacebar') this.keys['space'] = false;
+      if (key === 'touchattack') this.mouse.down = false;
       if (key === 'w' || key === 'space' || key === 'arrowup') {
         this.player.jumpKeyHandled = false;
       }
@@ -912,6 +918,31 @@ export class GameEngine {
     // Weapon Aiming
     const playerCenterX = this.player.x + this.player.w / 2;
     const playerCenterY = this.player.y + this.player.h / 2;
+    if (this.touchMode) {
+      if (this.keys['touchattack']) {
+        // 自動瞄準最近的敵人
+        let best: Enemy | null = null;
+        let bestD = 520;
+        for (const en of this.enemies) {
+          if (en.hp <= 0) continue;
+          const d = Math.hypot(en.x + en.w / 2 - playerCenterX, en.y + en.h / 2 - playerCenterY);
+          if (d < bestD) { bestD = d; best = en; }
+        }
+        if (best) {
+          this.mouse.worldX = best.x + best.w / 2;
+          this.mouse.worldY = best.y + best.h / 2;
+        } else {
+          this.mouse.worldX = playerCenterX + (this.player.facingLeft ? -100 : 100);
+          this.mouse.worldY = playerCenterY;
+        }
+      } else {
+        const mx = (this.keys['d'] || this.keys['arrowright'] ? 1 : 0) - (this.keys['a'] || this.keys['arrowleft'] ? 1 : 0);
+        this.mouse.worldX = playerCenterX + (mx ? mx * 100 : this.player.facingLeft ? -100 : 100);
+        this.mouse.worldY = playerCenterY;
+      }
+      this.mouse.x = this.mouse.worldX - this.camera.x;
+      this.mouse.y = this.mouse.worldY - this.camera.y;
+    }
     this.player.weaponAngle = Math.atan2(this.mouse.worldY - playerCenterY, this.mouse.worldX - playerCenterX);
     this.player.facingLeft = this.mouse.worldX < playerCenterX;
 

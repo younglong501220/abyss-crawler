@@ -76,7 +76,7 @@ export const HUD: React.FC<HUDProps> = ({
   return (
     <div className="absolute inset-0 pointer-events-none flex flex-col justify-between p-3 select-none">
       {/* Top Header Row */}
-      <div className="flex items-start justify-between gap-4">
+      <div className="ac-top flex items-start justify-between gap-4">
         {/* Left Side: HP Bar, Dash, Gold */}
         <div className="flex flex-col gap-2 pointer-events-auto">
           {/* Health Bar */}
@@ -249,9 +249,9 @@ export const HUD: React.FC<HUDProps> = ({
       </div>
 
       {/* Bottom Row: Weapons Switcher & Controls Guide */}
-      <div className="flex items-end justify-between gap-4">
+      <div className="ac-bottom flex items-end justify-between gap-4">
         {/* Controls Hint */}
-        <div className="bg-stone-950/80 backdrop-blur border border-stone-800 px-3 py-1.5 rounded text-[11px] text-stone-400 flex items-center gap-3">
+        <div className="ac-hint bg-stone-950/80 backdrop-blur border border-stone-800 px-3 py-1.5 rounded text-[11px] text-stone-400 flex items-center gap-3">
           <span>
             <kbd className="bg-stone-800 text-stone-200 px-1 py-0.5 rounded text-[10px]">A/D</kbd> 移動
           </span>
