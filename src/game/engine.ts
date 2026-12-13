@@ -157,7 +157,7 @@ export class GameEngine {
         weapons: this.player.weapons,
         activeWeaponIdx: this.player.activeWeaponIdx,
       };
-      localStorage.setItem('dungreed_save_v1', JSON.stringify(data));
+      localStorage.setItem('abyss_crawler_save_v1', JSON.stringify(data));
     } catch {
       // storage unavailable
     }
@@ -165,7 +165,7 @@ export class GameEngine {
 
   private loadProgress() {
     try {
-      const saved = localStorage.getItem('dungreed_save_v1');
+      const saved = (localStorage.getItem('abyss_crawler_save_v1') ?? localStorage.getItem('dungreed_save_v1'));
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed.maxHp) this.player.maxHp = parsed.maxHp;
@@ -1799,7 +1799,7 @@ export class GameEngine {
     // 5. Draw Enemies
     this.renderEnemies(ctx);
 
-    // 6. Draw Player (with Dungreed Cape, Scarf, and 360 Weapon)
+    // 6. Draw Player (with Cape, Scarf, and 360 Weapon)
     this.renderGhostTrails(ctx);
     this.renderPlayer(ctx);
 
@@ -2164,8 +2164,8 @@ export class GameEngine {
       ctx.globalAlpha = 0.65;
     }
 
-    // Dungreed Iconic Red Scarf / Cape
-    ctx.fillStyle = '#e11d48';
+    // Teal scarf / cape
+    ctx.fillStyle = '#0d9488';
     const capeTilt = (p.vx * -1.8) + (p.isDashing ? -p.dashDirX * 12 : 0);
     ctx.beginPath();
     ctx.moveTo(p.facingLeft ? 6 : -6, -6);

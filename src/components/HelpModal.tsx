@@ -71,7 +71,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({ onClose }) => {
           <div className="bg-amber-950/30 border border-amber-600/40 p-3 rounded-lg space-y-1.5 text-stone-300">
             <div className="font-bold text-amber-200 flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-              <span>《Dungreed》靈魂玩法小秘訣</span>
+              <span>《深淵地牢》玩法小秘訣</span>
             </div>
             <p>• <strong>無敵衝刺</strong>：衝刺期間具有短暫無敵幀（i-frames），可直接穿過敵人和彈幕！</p>
             <p>• <strong>料理屋永久強化</strong>：深淵中獲得的金幣死亡不會遺失。回到小鎮找漢斯大廚享用牛排、拉麵、咖啡，能永久強化生命、攻擊力與跑速！</p>

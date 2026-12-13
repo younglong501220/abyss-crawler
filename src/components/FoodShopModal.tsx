@@ -2,6 +2,7 @@ import React from 'react';
 import { FoodItem } from '../types/game';
 import { FOOD_MENU } from '../game/food';
 import { X, Sparkles, Utensils } from 'lucide-react';
+import tavernChefArt from '../assets/images/tavern_chef_art_1791474363796.jpg';
 
 interface FoodShopModalProps {
   gold: number;
@@ -22,7 +23,7 @@ export const FoodShopModal: React.FC<FoodShopModalProps> = ({
         {/* Header Tavern Banner */}
         <div className="relative h-36 w-full overflow-hidden shrink-0 border-b-2 border-amber-600/60 bg-stone-950">
           <img
-            src="/src/assets/images/tavern_chef_art_1791474363796.jpg"
+            src={tavernChefArt}
             alt="漢斯的綠洲料理屋"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover opacity-60"

@@ -153,7 +153,7 @@ export default function App() {
         <div className="flex items-center gap-2">
           <div className="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse" />
           <h1 className="text-base font-extrabold tracking-wide text-amber-300 font-pixel">
-            DUNGREED · 貪婪地牢
+            ABYSS CRAWLER · 深淵地牢
           </h1>
         </div>
 
@@ -261,7 +261,7 @@ export default function App() {
       {/* Bottom Footer Information */}
       <footer className="w-full max-w-6xl px-4 py-2 text-center text-[11px] text-stone-500 flex flex-col sm:flex-row items-center justify-between border-t border-stone-900 gap-1">
         <div>
-          <span>Dungreed 核心機制重現 · 360° 滑鼠指向 · 二段跳與無敵衝刺 · 小鎮料理養成</span>
+          <span>原創地牢動作 · 360° 滑鼠指向 · 二段跳與無敵衝刺 · 小鎮料理養成</span>
         </div>
         <div className="flex items-center gap-3">
           <span>金幣自動存檔</span>
