@@ -2,7 +2,7 @@ import React from 'react';
 import { FoodItem } from '../types/game';
 import { FOOD_MENU } from '../game/food';
 import { X, Sparkles, Utensils } from 'lucide-react';
-import tavernChefArt from '../assets/images/tavern_chef_art_1791474363796.jpg';
+import tavernChefArt from '../assets/images/tavern_chef_art_1791474363796.webp';
 
 interface FoodShopModalProps {
   gold: number;
